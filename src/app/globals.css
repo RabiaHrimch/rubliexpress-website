@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%; /* #FFFFFF */
+    --foreground: 0 0% 0%; /* #000000 */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 217 100% 56%; /* #1E73FF */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 32 100% 50%; /* #FF8A00 */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 356 79% 51%; /* #E63946 */
+    --destructive-foreground: 0 0% 100%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 217 100% 56%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 20% 98%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 20% 98%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 217 100% 56%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 32 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 356 79% 51%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 217 100% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  .custom-radio {
+    @apply absolute opacity-0 w-0 h-0;
+  }
+
+  .custom-radio-box {
+    @apply flex items-center justify-center p-3 rounded-md border-2 border-input bg-transparent cursor-pointer transition-colors text-center;
+    @apply hover:bg-accent/10 hover:border-accent;
+  }
+
+  .custom-radio:checked + .custom-radio-box-label {
+    @apply text-primary font-semibold;
+  }
+
+  .custom-radio:focus-visible + .custom-radio-box-label {
+    @apply ring-2 ring-ring ring-offset-2;
+  }
+  
+  .custom-radio-box:has(input:checked) {
+    @apply border-primary bg-primary/10;
+  }
+
+  .custom-radio-box-label {
+    @apply text-sm font-medium text-foreground;
+  }
+
+}
+
+@layer utilities {
+  .nav-link-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background-color: hsl(var(--primary));
+    transition: width 0.3s ease-out;
+  }
+
+  .nav-link-underline:hover::after {
+    width: 100%;
+    left: 0;
+    right: auto;
+  }
+}
+
+.hero {
+  padding-top: 4rem;
+  margin-top: -4rem;
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    margin-left: 4rem;
+    margin-right: 4rem;
+  }
+}
